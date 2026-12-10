@@ -73,7 +73,7 @@ footer{background:#061f43;color:white;padding:30px 0}.foot{display:flex;align-it
 <body>
 <header><div class="wrap"><nav>
 <a class="brand" href="#" aria-label="IMX TOURS inicio"><img class="brand-logo" src="assets/imx-tours-logo.png" alt="IMX TOURS — Discover, Explore, Enjoy"></a>
-<div class="links"><a href="#tours" data-es="Tours" data-en="Tours">Tours</a><a href="#cotizacion" data-es="Cotizar" data-en="Get a quote">Cotizar</a><a href="#traslados" data-es="Traslados" data-en="Transfers">Traslados</a><a href="#nosotros" data-es="Nosotros" data-en="About us">Nosotros</a><a href="#facebook">Facebook</a><a href="#instagram">Instagram</a><a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a></div>
+<div class="links"><a href="#tours" data-es="Tours" data-en="Tours">Tours</a><a href="#cotizacion" data-es="Cotizar" data-en="Get a quote">Cotizar</a><a href="#pago" data-es="Pagar" data-en="Pay">Pagar</a><a href="#traslados" data-es="Traslados" data-en="Transfers">Traslados</a><a href="#nosotros" data-es="Nosotros" data-en="About us">Nosotros</a><a href="#facebook">Facebook</a><a href="#instagram">Instagram</a><a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a></div>
 <button class="lang" id="lang" type="button">ES / EN</button>
 </nav></div></header>
 <main>
@@ -110,6 +110,20 @@ footer{background:#061f43;color:white;padding:30px 0}.foot{display:flex;align-it
 <p class="quote-note" data-es="No realizas ningún pago aquí. Tu solicitud se enviará por WhatsApp para preparar una cotización personalizada." data-en="No payment is made here. Your request will be sent via WhatsApp so we can prepare a personalized quote.">No realizas ningún pago aquí. Tu solicitud se enviará por WhatsApp para preparar una cotización personalizada.</p>
 </form></div></section>
 
+
+<section class="quote-section" id="pago"><div class="wrap">
+<div class="section-head"><div class="kicker" data-es="Pago seguro con PayPal" data-en="Secure payment with PayPal">Pago seguro con PayPal</div><h2 data-es="¿Ya tienes tu cotización? Paga aquí" data-en="Already have your quote? Pay here">¿Ya tienes tu cotización? Paga aquí</h2><p data-es="Escribe tu nombre y el monto total en pesos mexicanos que te cotizamos. Puedes pagar con tu cuenta PayPal o con tarjeta. Después del pago, confírmanos por WhatsApp con el número de transacción." data-en="Enter your name and the total amount in Mexican pesos that we quoted you. You can pay with your PayPal account or a card. After paying, confirm with us on WhatsApp with the transaction number.">Escribe tu nombre y el monto total en pesos mexicanos que te cotizamos. Puedes pagar con tu cuenta PayPal o con tarjeta. Después del pago, confírmanos por WhatsApp con el número de transacción.</p></div>
+<div class="quote-card">
+<div class="quote-grid">
+<div class="quote-field"><label for="payName" data-es="Tu nombre *" data-en="Your name *">Tu nombre *</label><input id="payName" name="payName" type="text" autocomplete="name" placeholder="Nombre y apellido" data-es-placeholder="Nombre y apellido" data-en-placeholder="First and last name"></div>
+<div class="quote-field"><label for="payAmount" data-es="Monto total (MXN) *" data-en="Total amount (MXN) *">Monto total (MXN) *</label><input id="payAmount" name="payAmount" type="number" min="1" step="0.01" inputmode="decimal" placeholder="Ej. 1099" data-es-placeholder="Ej. 1099" data-en-placeholder="E.g. 1099"></div>
+</div>
+<div id="paypal-button-container"></div>
+<p class="quote-note" id="payStatus" data-es="Primero escribe tu nombre y el monto cotizado; luego elige PayPal o tarjeta." data-en="First enter your name and the quoted amount; then choose PayPal or card.">Primero escribe tu nombre y el monto cotizado; luego elige PayPal o tarjeta.</p>
+<a class="btn" id="payConfirmWa" href="#" target="_blank" rel="noopener" hidden data-es="Confirmar mi pago por WhatsApp →" data-en="Confirm my payment on WhatsApp →">Confirmar mi pago por WhatsApp →</a>
+</div>
+</div></section>
+
 <section class="strip" id="nosotros"><div class="wrap"><div class="section-head"><div class="kicker" data-es="Tu viaje, a tu manera" data-en="Your trip, your way">Tu viaje, a tu manera</div><h2 data-es="¿Por qué elegir IMX TOURS?" data-en="Why choose IMX TOURS?">¿Por qué elegir IMX TOURS?</h2></div>
 <div class="features"><div class="feature">💬<b data-es="Atención directa" data-en="Direct assistance">Atención directa</b><span data-es="Habla con nosotros para resolver tus dudas." data-en="Talk to us and get your questions answered.">Habla con nosotros para resolver tus dudas.</span></div><div class="feature">🧾<b data-es="Cotización personalizada" data-en="Personalized quote">Cotización personalizada</b><span data-es="Opciones según tu plan y necesidades." data-en="Options based on your plans and needs.">Opciones según tu plan y necesidades.</span></div><div class="feature">🌎<b data-es="Atención a viajeros" data-en="For every traveler">Atención a viajeros</b><span data-es="Comunicación para turistas nacionales e internacionales." data-en="Support for local and international travelers.">Comunicación para turistas nacionales e internacionales.</span></div><div class="feature">☀️<b data-es="Vive la experiencia" data-en="Enjoy the experience">Vive la experiencia</b><span data-es="Explora Cancún y la Riviera Maya." data-en="Explore Cancún and the Riviera Maya.">Explora Cancún y la Riviera Maya.</span></div></div></div></section>
 <section id="traslados"><div class="wrap"><div class="transfer"><div><div class="kicker" style="color:#8ff3ed" data-es="Llega y disfruta" data-en="Arrive and enjoy">Llega y disfruta</div><h2 data-es="Traslados desde el aeropuerto" data-en="Airport transfers">Traslados desde el aeropuerto</h2><p data-es="Solicita tu traslado desde el Aeropuerto Internacional de Cancún hacia hoteles de Cancún y la Riviera Maya. Cuéntanos tu fecha, horario, hotel y número de pasajeros para prepararte una cotización." data-en="Request a transfer from Cancún International Airport to hotels in Cancún and the Riviera Maya. Share your date, arrival time, hotel and number of passengers for a quote.">Solicita tu traslado desde el Aeropuerto Internacional de Cancún hacia hoteles de Cancún y la Riviera Maya. Cuéntanos tu fecha, horario, hotel y número de pasajeros para prepararte una cotización.</p><a class="btn wa" href="#cotizacion" data-service="Traslado aeropuerto-hotel" data-destination="Aeropuerto Internacional de Cancún → Hotel en Cancún o Riviera Maya" data-es="Cotizar mi traslado →" data-en="Get a transfer quote →">Cotizar mi traslado →</a></div><div class="transfer-art">🚐</div></div></div></section>
@@ -130,6 +144,7 @@ footer{background:#061f43;color:white;padding:30px 0}.foot{display:flex;align-it
 </main>
 <footer><div class="wrap foot"><div class="brand" style="color:white"><img class="footer-logo" src="assets/imx-tours-logo.png" alt="IMX TOURS"></div><small>© <span id="year"></span> IMX TOURS · Cancún, Quintana Roo, México</small><small>Discover · Explore · Enjoy</small></div></footer>
 <a class="float" href="https://wa.me/529981794516?text=Hola%20IMX%20TOURS%2C%20quiero%20cotizar%20un%20tour.%20%C2%BFQu%C3%A9%20tienes%20disponible%20esta%20semana%20y%20cu%C3%A1nto%20cuesta%20por%20persona%3F" target="_blank" rel="noopener">☏ WhatsApp</a>
+<script src="https://www.paypal.com/sdk/js?client-id=ARKuXFN9IvzzE09drJO7zQsxS5ob17AHk_jO-BQW6ts9OgRCalEhJUnsqf8XNcChRZFVSxSWabJRIVV1&amp;currency=MXN&amp;locale=es_MX"></script>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 
@@ -200,5 +215,51 @@ document.getElementById('lang').addEventListener('click',()=>{
  document.title=english?'IMX TOURS | Discover Cancún':'IMX TOURS | Descubre Cancún';
  document.getElementById('lang').textContent=english?'EN / ES':'ES / EN';
 });
+
+// Pago con PayPal
+(function(){
+  const statusEl=document.getElementById('payStatus');
+  const confirmEl=document.getElementById('payConfirmWa');
+  const setStatus=(es,en)=>{ statusEl.textContent=document.documentElement.lang==='en'?en:es; };
+  if(!window.paypal){
+    setStatus('El pago en línea se activará pronto. Por ahora cotiza por WhatsApp.','Online payment will be available soon. For now, request a quote on WhatsApp.');
+    return;
+  }
+  paypal.Buttons({
+    style:{layout:'vertical',color:'gold',shape:'rect',label:'paypal'},
+    onClick:(data,actions)=>{
+      const name=document.getElementById('payName').value.trim();
+      const amount=Number(document.getElementById('payAmount').value);
+      if(!name||!(amount>0)){
+        setStatus('Escribe tu nombre y un monto válido en pesos (MXN) antes de pagar.','Enter your name and a valid amount in pesos (MXN) before paying.');
+        return actions.reject();
+      }
+      setStatus('Redirigiendo a PayPal…','Redirecting to PayPal…');
+    },
+    createOrder:(data,actions)=>{
+      const amount=Number(document.getElementById('payAmount').value).toFixed(2);
+      const name=document.getElementById('payName').value.trim();
+      return actions.order.create({
+        purchase_units:[{description:'IMX TOURS - Tour o traslado',custom_id:name,amount:{currency_code:'MXN',value:amount}}]
+      });
+    },
+    onApprove:(data,actions)=>actions.order.capture().then((details)=>{
+      const amount=Number(document.getElementById('payAmount').value).toFixed(2);
+      const name=document.getElementById('payName').value.trim();
+      const txn=details.id||data.orderID;
+      const english=document.documentElement.lang==='en';
+      setStatus(
+        '¡Pago recibido! Transacción PayPal: '+txn+'. Confírmalo por WhatsApp para apartar tu lugar.',
+        'Payment received! PayPal transaction: '+txn+'. Confirm it on WhatsApp to reserve your spot.'
+      );
+      const msg=english?
+        'Hello IMX TOURS, I just paid via PayPal.\nName: '+name+'\nAmount: $'+amount+' MXN\nPayPal transaction: '+txn:
+        'Hola IMX TOURS, acabo de pagar por PayPal.\nNombre: '+name+'\nMonto: $'+amount+' MXN\nTransacción PayPal: '+txn;
+      confirmEl.href='https://wa.me/529981794516?text='+encodeURIComponent(msg);
+      confirmEl.hidden=false;
+    }),
+    onError:()=>setStatus('Hubo un problema con PayPal. Inténtalo de nuevo o escríbenos por WhatsApp.','There was a problem with PayPal. Please try again or message us on WhatsApp.')
+  }).render('#paypal-button-container');
+})();
 </script>
 </body></html>
