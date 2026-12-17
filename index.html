@@ -57,7 +57,18 @@ h2{font-size:clamp(30px,4vw,44px);margin:10px 0;color:var(--navy)}.section-head 
 footer{background:#061f43;color:white;padding:30px 0}.foot{display:flex;align-items:center;justify-content:space-between;gap:20px}.foot small{color:#b6d2e4}
 .float{position:fixed;right:20px;bottom:20px;z-index:8;background:#13b96b;color:white;border-radius:50px;padding:15px 20px;font-weight:800;box-shadow:0 7px 25px #00294c55}
 @media(max-width:760px){.links{display:none}.hero-inner{min-height:480px}.cards{grid-template-columns:1fr 1fr}.features{grid-template-columns:1fr 1fr}.transfer{grid-template-columns:1fr}.transfer-art{display:none}.foot{flex-direction:column;text-align:center}}
-@media(max-width:460px){.cards{grid-template-columns:1fr}.hero p{font-size:17px}.brand-logo{width:142px;height:58px}.footer-logo{width:135px;height:82px}.float{right:12px;bottom:12px}}
+@media(max-width:460px){
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{border-radius:16px}
+.card-top{height:118px}
+.card-body{padding:12px}
+.card h3{font-size:16px;line-height:1.2;margin-bottom:7px}
+.card p{font-size:12px;line-height:1.4}
+.card a{font-size:12px;margin-top:10px}
+.card a.paypal{font-size:11px;line-height:1.25;padding:10px 8px;margin-top:9px}
+.paypal-note{font-size:10px!important;line-height:1.35!important}
+.hero p{font-size:17px}.brand-logo{width:142px;height:58px}.footer-logo{width:135px;height:82px}.float{right:12px;bottom:12px}
+}
 
 .quote-section{background:#f1f8fc}
 .quote-card{max-width:760px;margin:auto;background:#fff;border:1px solid #dcecf2;border-radius:24px;padding:clamp(20px,4vw,38px);box-shadow:0 12px 32px #073b6412}
