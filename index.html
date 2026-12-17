@@ -63,7 +63,7 @@ footer{background:#061f43;color:white;padding:30px 0}.foot{display:flex;align-it
 .quote-card{max-width:760px;margin:auto;background:#fff;border:1px solid #dcecf2;border-radius:24px;padding:clamp(20px,4vw,38px);box-shadow:0 12px 32px #073b6412}
 .quote-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .quote-field{display:flex;flex-direction:column;gap:7px}
-.quote-field.full{grid-column:1/-1}
+.quote-field.full{grid-column:1/-1}.traveler-note{margin:0;color:#526b7b;font-size:13px;line-height:1.45}.minor-group{border:1px solid #dcecf2;border-radius:14px;padding:12px;margin-top:10px}.minor-group h4{margin:0 0 10px;color:var(--navy);font-size:14px}.minor-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.minor-row label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--navy)}.minor-row input{width:100%;min-height:42px;border:1px solid #cfe1e8;border-radius:10px;padding:9px;font:inherit}@media(max-width:460px){.minor-row{grid-template-columns:1fr 1fr}}
 .quote-field label{font-size:14px;font-weight:800;color:var(--navy)}
 .quote-field input,.quote-field select,.quote-field textarea{width:100%;min-height:48px;border:1px solid #cfe1e8;border-radius:12px;padding:12px 13px;font:inherit;color:var(--navy);background:#fff}
 .quote-field textarea{min-height:105px;resize:vertical}
@@ -106,7 +106,13 @@ footer{background:#061f43;color:white;padding:30px 0}.foot{display:flex;align-it
 <div class="quote-field"><label for="quoteService" data-es="¿Qué servicio necesitas? *" data-en="Which service do you need? *">¿Qué servicio necesitas? *</label><select id="quoteService" name="service" required><option value="" data-es="Selecciona un servicio" data-en="Select a service">Selecciona un servicio</option><option value="Tour" data-es="Tour" data-en="Tour">Tour</option><option value="Traslado aeropuerto-hotel" data-es="Traslado aeropuerto-hotel" data-en="Airport-hotel transfer">Traslado aeropuerto-hotel</option><option value="Traslado privado" data-es="Traslado privado" data-en="Private transfer">Traslado privado</option><option value="Paquete turístico" data-es="Paquete turístico" data-en="Tour package">Paquete turístico</option><option value="Otro" data-es="Otro" data-en="Other">Otro</option></select></div>
 <div class="quote-field"><label for="quoteDestination" data-es="Destino o lugar de recogida *" data-en="Destination or pickup location *">Destino o lugar de recogida *</label><input id="quoteDestination" name="destination" type="text" placeholder="Ej. Isla Mujeres, Tulum o nombre del hotel" required></div>
 <div class="quote-field"><label for="quoteDate" data-es="Fecha del servicio *" data-en="Service date *">Fecha del servicio *</label><input id="quoteDate" name="date" type="date" required></div>
-<div class="quote-field"><label for="quotePeople" data-es="Número de personas *" data-en="Number of travelers *">Número de personas *</label><input id="quotePeople" name="people" type="number" min="1" max="50" value="2" required></div>
+<div class="quote-field full"><label data-es="¿Quiénes viajan? *" data-en="Who is traveling? *">¿Quiénes viajan? *</label><p class="traveler-note" data-es="Selecciona la cantidad por categoría. Para cada menor pediremos edad exacta y estatura aproximada." data-en="Choose the number in each category. For each minor, we’ll ask for exact age and approximate height.">Selecciona la cantidad por categoría. Para cada menor pediremos edad exacta y estatura aproximada.</p></div>
+<div class="quote-field"><label for="quoteAdults" data-es="Adultos (18+)" data-en="Adults (18+)">Adultos (18+)</label><input id="quoteAdults" type="number" min="0" max="50" value="2" required></div>
+<div class="quote-field"><label for="quoteInfants" data-es="Infantes (0–3 años)" data-en="Infants (0–3 years)">Infantes (0–3 años)</label><input id="quoteInfants" type="number" min="0" max="20" value="0"></div>
+<div class="quote-field"><label for="quoteChildren" data-es="Niños (4–12 años)" data-en="Children (4–12 years)">Niños (4–12 años)</label><input id="quoteChildren" type="number" min="0" max="20" value="0"></div>
+<div class="quote-field"><label for="quoteTeens" data-es="Juniors / Teens (13–17 años)" data-en="Juniors / Teens (13–17 years)">Juniors / Teens (13–17 años)</label><input id="quoteTeens" type="number" min="0" max="20" value="0"></div>
+<div class="quote-field full" id="minorDetails" aria-live="polite"></div>
+<div class="quote-field"><label for="quoteHotel" data-es="Hotel o punto de salida" data-en="Hotel or pickup point">Hotel o punto de salida</label><input id="quoteHotel" name="hotel" type="text" placeholder="Nombre del hotel o ubicación"></div>
 <div class="quote-field"><label for="quoteHotel" data-es="Hotel o punto de salida" data-en="Hotel or pickup point">Hotel o punto de salida</label><input id="quoteHotel" name="hotel" type="text" placeholder="Nombre del hotel o ubicación"></div>
 <div class="quote-field full"><label for="quoteDetails" data-es="Detalles adicionales (opcional)" data-en="Additional details (optional)">Detalles adicionales (opcional)</label><textarea id="quoteDetails" name="details" placeholder="Horario, vuelo, edades de menores o cualquier detalle importante"></textarea></div>
 </div>
@@ -157,32 +163,73 @@ const today=new Date();
 const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
 document.getElementById('quoteDate').min=localToday;
 
+const ageGroups=[
+ {id:'quoteInfants',key:'infant',es:'Infante',en:'Infant',min:0,max:3},
+ {id:'quoteChildren',key:'child',es:'Niño',en:'Child',min:4,max:12},
+ {id:'quoteTeens',key:'teen',es:'Junior / Teen',en:'Junior / Teen',min:13,max:17}
+];
+function renderMinorFields(){
+ const english=document.documentElement.lang==='en';
+ const container=document.getElementById('minorDetails');
+ container.innerHTML='';
+ ageGroups.forEach(group=>{
+  const count=Math.max(0,Math.min(20,Number(document.getElementById(group.id).value)||0));
+  if(!count)return;
+  const section=document.createElement('div');
+  section.className='minor-group';
+  const heading=document.createElement('h4');
+  heading.textContent=(english?group.en:group.es)+' — '+count;
+  section.appendChild(heading);
+  for(let i=1;i<=count;i++){
+   const row=document.createElement('div');row.className='minor-row';
+   const ageLabel=document.createElement('label');
+   ageLabel.textContent=(english?'Age':'Edad')+' '+i;
+   const age=document.createElement('input');age.type='number';age.min=group.min;age.max=group.max;age.required=true;age.id=group.key+'Age'+i;age.placeholder=english?'Exact age':'Edad exacta';
+   ageLabel.appendChild(age);
+   const heightLabel=document.createElement('label');
+   heightLabel.textContent=(english?'Height (cm), if known':'Estatura (cm), si la conoce');
+   const height=document.createElement('input');height.type='number';height.min=40;height.max=220;height.id=group.key+'Height'+i;height.placeholder=english?'Approx. cm':'Aprox. cm';
+   heightLabel.appendChild(height);
+   row.append(ageLabel,heightLabel);section.appendChild(row);
+  }
+  container.appendChild(section);
+ });
+}
+ageGroups.forEach(group=>document.getElementById(group.id).addEventListener('input',renderMinorFields));
+renderMinorFields();
+
 document.getElementById('quoteForm').addEventListener('submit',(event)=>{
  event.preventDefault();
  const form=event.currentTarget;
  if(!form.reportValidity()) return;
  const value=(id)=>document.getElementById(id).value.trim();
  const english=document.documentElement.lang==='en';
+ const adults=Number(value('quoteAdults'))||0, infants=Number(value('quoteInfants'))||0, children=Number(value('quoteChildren'))||0, teens=Number(value('quoteTeens'))||0;
+ const total=adults+infants+children+teens;
+ if(total<1){alert(english?'Please enter at least one traveler.':'Indica al menos un viajero.');return;}
+ const minorLines=[];
+ ageGroups.forEach(group=>{
+  const count=Number(value(group.id))||0;
+  for(let i=1;i<=count;i++){
+   const age=value(group.key+'Age'+i), height=value(group.key+'Height'+i);
+   if(!age){alert(english?'Please enter the exact age for each minor.':'Indica la edad exacta de cada menor.');return;}
+   minorLines.push((english?group.en:group.es)+' '+i+': '+age+(english?' years':' años')+'; '+(english?'height':'estatura')+': '+(height?height+' cm':(english?'not provided':'no indicada')));
+  }
+ });
+ if(minorLines.length!==(infants+children+teens))return;
+ const travelerSummary= (english?'Adults: ':'Adultos: ')+adults+' | '+(english?'Infants (0–3): ':'Infantes (0–3): ')+infants+' | '+(english?'Children (4–12): ':'Niños (4–12): ')+children+' | '+(english?'Juniors/Teens (13–17): ':'Juniors/Teens (13–17): ')+teens+' | '+(english?'Total: ':'Total: ')+total;
  const lines=english?[
   'Hello IMX TOURS, I would like a personalized quote.',
-  'Name: '+value('quoteName'),
-  'Service: '+value('quoteService'),
-  'Destination / pickup: '+value('quoteDestination'),
-  'Date: '+value('quoteDate'),
-  'Travelers: '+value('quotePeople'),
-  'Hotel / pickup point: '+(value('quoteHotel')||'Not specified'),
-  'Additional details: '+(value('quoteDetails')||'None')
+  'Name: '+value('quoteName'),'Service: '+value('quoteService'),'Destination / pickup: '+value('quoteDestination'),'Date: '+value('quoteDate'),
+  travelerSummary,'Minor details:',...(minorLines.length?minorLines:['None']),
+  'Hotel / pickup point: '+(value('quoteHotel')||'Not specified'),'Additional details: '+(value('quoteDetails')||'None')
  ]:[
   'Hola IMX TOURS, quiero una cotización personalizada.',
-  'Nombre: '+value('quoteName'),
-  'Servicio: '+value('quoteService'),
-  'Destino / recogida: '+value('quoteDestination'),
-  'Fecha: '+value('quoteDate'),
-  'Personas: '+value('quotePeople'),
-  'Hotel / punto de salida: '+(value('quoteHotel')||'No especificado'),
-  'Detalles adicionales: '+(value('quoteDetails')||'Ninguno')
+  'Nombre: '+value('quoteName'),'Servicio: '+value('quoteService'),'Destino / recogida: '+value('quoteDestination'),'Fecha: '+value('quoteDate'),
+  travelerSummary,'Datos de menores:',...(minorLines.length?minorLines:['Ninguno']),
+  'Hotel / punto de salida: '+(value('quoteHotel')||'No especificado'),'Detalles adicionales: '+(value('quoteDetails')||'Ninguno')
  ];
- const whatsappUrl='https://wa.me/529981794516?text='+encodeURIComponent(lines.join('\n'));
+ const whatsappUrl='https://wa.me/529981794516?text='+encodeURIComponent(lines.join('\\n'));
  window.location.assign(whatsappUrl);
 });
 
@@ -190,7 +237,7 @@ let english=false;
 document.getElementById('lang').addEventListener('click',()=>{
  english=!english;document.documentElement.lang=english?'en':'es';
  document.querySelectorAll('[data-es]').forEach(el=>{el.textContent=english?(el.dataset.en||el.dataset.es):el.dataset.es});
- document.getElementById('lang').textContent=english?'EN / ES':'ES / EN';
+ document.getElementById('lang').textContent=english?'EN / ES':'ES / EN';renderMinorFields();
 });
 </script>
 </body></html>
