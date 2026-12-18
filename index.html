@@ -243,18 +243,21 @@ document.getElementById('quoteForm').addEventListener('submit',(event)=>{
  const adults=Number(value('quoteAdults'))||0, infants=Number(value('quoteInfants'))||0, children=Number(value('quoteChildren'))||0, teens=Number(value('quoteTeens'))||0;
  const total=adults+infants+children+teens;
  if(total<1){alert(english?'Please enter at least one traveler.':'Indica al menos un viajero.');return;}
- const minorLines=[];
+ const agesByGroup={};
  let missingAge=false;
  ageGroups.forEach(group=>{
   const count=Number(value(group.id))||0;
+  const ages=[];
   for(let i=1;i<=count;i++){
    const age=value(group.key+'Age'+i);
    if(!age){missingAge=true;return;}
-   minorLines.push((english?group.en:group.es)+' '+i+': '+age+(english?' years':' años'));
+   ages.push(age);
   }
+  agesByGroup[group.key]=ages;
  });
  if(missingAge){alert(english?'Please enter the exact age for each minor.':'Indica la edad exacta de cada menor.');return;}
- const travelerSummary=(english?'Adults: ':'Adultos: ')+adults+' | '+(english?'Infants (0–3): ':'Infantes (0–3): ')+infants+' | '+(english?'Children (4–12): ':'Niños (4–12): ')+children+' | '+(english?'Juniors/Teens (13–17): ':'Juniors/Teens (13–17): ')+teens+' | '+(english?'Total: ':'Total: ')+total;
+ const agesText=(key)=>agesByGroup[key].length?' ('+agesByGroup[key].join(', ')+(english?' years':' años')+')':'';
+ const travelerSummary=(english?'Adults: ':'Adultos: ')+adults+' | '+(english?'Infants (0–3): ':'Infantes (0–3): ')+infants+agesText('infant')+' | '+(english?'Children (4–12): ':'Niños (4–12): ')+children+agesText('child')+' | '+(english?'Juniors/Teens (13–17): ':'Juniors/Teens (13–17): ')+teens+agesText('teen')+' | '+(english?'Total: ':'Total: ')+total;
  const hotel=value('quoteHotel');
  const details=value('quoteDetails');
  const serviceLabels={'Tour':'Tour','Traslado aeropuerto-hotel':'Airport-hotel transfer','Traslado privado':'Private transfer','Paquete turístico':'Tour package','Otro':'Other'};
@@ -270,7 +273,6 @@ document.getElementById('quoteForm').addEventListener('submit',(event)=>{
   'Destination / pickup: '+destinationText,
   'Date: '+value('quoteDate'),
   travelerSummary,
-  'Minor details:',...(minorLines.length?minorLines:['None']),
   ...(hotel?['Hotel / pickup point: '+hotel]:[]),
   ...(details?['Additional details: '+details]:[]),
   'Can you confirm availability and price for that date?'
@@ -281,7 +283,6 @@ document.getElementById('quoteForm').addEventListener('submit',(event)=>{
   'Destino / recogida: '+value('quoteDestination'),
   'Fecha: '+value('quoteDate'),
   travelerSummary,
-  'Datos de menores:',...(minorLines.length?minorLines:['Ninguno']),
   ...(hotel?['Hotel / punto de salida: '+hotel]:[]),
   ...(details?['Detalles adicionales: '+details]:[]),
   '¿Me confirmas disponibilidad y precio para esa fecha?'
