@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Tours, excursiones y traslados privados en Cancún y Riviera Maya. Cotiza con IMX TOURS por WhatsApp.">
-<title>IMX TOURS | Descubre Cancún</title>
+<meta name="description" content="Discover Cancun with IMX TOURS. Personalized tours, private airport transfers and vacation packages. Your Online Concierge in the Mexican Caribbean. The Caribbean Is for Everyone!">
+<title>Cancun Tours &amp; Private Transfers | IMX TOURS</title>
 <link rel="icon" type="image/png" href="assets/imx-tours-logo.png">
-<meta property="og:title" content="IMX TOURS | Descubre Cancún">
-<meta property="og:description" content="Tours, excursiones y traslados en Cancún y Riviera Maya. Cotiza por WhatsApp.">
+<meta property="og:title" content="Cancun Tours &amp; Private Transfers | IMX TOURS">
+<meta property="og:description" content="Personalized tours, private airport transfers and vacation planning in the Mexican Caribbean. The Caribbean Is for Everyone!">
 <meta property="og:image" content="assets/portada-facebook-imx-tours.jpg">
 <style>
 :root{--navy:#082b59;--blue:#0a477d;--teal:#00b7c7;--aqua:#dffaff;--coral:#ffb84d;--white:#fff}
@@ -89,7 +89,7 @@ footer{background:#061f43;color:white;padding:30px 0}.foot{display:flex;align-it
 <header><div class="wrap"><nav>
 <a class="brand" href="#" aria-label="IMX TOURS inicio"><img class="brand-logo" src="assets/imx-tours-logo.png" alt="IMX TOURS — Discover, Explore, Enjoy"></a>
 <div class="links"><a href="#tours" data-es="Tours" data-en="Tours">Tours</a><a href="#cotizacion" data-es="Cotizar" data-en="Get a quote">Cotizar</a><a href="#pago" data-es="Pagar" data-en="Pay">Pagar</a><a href="#mercado-rosa" data-es="Mercado Rosa" data-en="Pink Market">Mercado Rosa</a><a href="#traslados" data-es="Traslados" data-en="Transfers">Traslados</a><a href="#nosotros" data-es="Nosotros" data-en="About us">Nosotros</a><a href="#facebook">Facebook</a><a href="#instagram">Instagram</a><a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a></div>
-<button class="lang" id="lang" type="button">ES / EN</button>
+<button class="lang" id="lang" type="button">EN / ES</button>
 </nav></div></header>
 <main>
 <section class="hero"><div class="wrap hero-inner"><div class="hero-copy">
@@ -291,14 +291,17 @@ document.getElementById('quoteForm').addEventListener('submit',(event)=>{
  window.location.assign(whatsappUrl);
 });
 
-let english=false;
-document.getElementById('lang').addEventListener('click',()=>{
- english=!english;document.documentElement.lang=english?'en':'es';
+let english=true;
+function applyLanguage(){
+ document.documentElement.lang=english?'en':'es';
  document.querySelectorAll('[data-es]').forEach(el=>{el.textContent=english?(el.dataset.en||el.dataset.es):el.dataset.es});
  document.querySelectorAll('[data-es-placeholder]').forEach(el=>{el.placeholder=english?(el.dataset.enPlaceholder||el.dataset.esPlaceholder):el.dataset.esPlaceholder});
- document.title=english?'IMX TOURS | Discover Cancún':'IMX TOURS | Descubre Cancún';
- document.getElementById('lang').textContent=english?'EN / ES':'ES / EN';renderMinorFields();
-});
+ document.title=english?'Cancun Tours & Private Transfers | IMX TOURS':'IMX TOURS | Descubre Cancún';
+ document.getElementById('lang').textContent=english?'EN / ES':'ES / EN';
+ renderMinorFields();
+}
+document.getElementById('lang').addEventListener('click',()=>{english=!english;applyLanguage()});
+applyLanguage();
 
 // Pago con PayPal
 (function(){
