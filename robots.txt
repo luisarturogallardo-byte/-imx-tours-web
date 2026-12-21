@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://imxtours.com/sitemap.xml
+Sitemap: https://www.imxtours.com/sitemap.xml
