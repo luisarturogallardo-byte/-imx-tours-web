@@ -317,6 +317,8 @@ function applyLanguage(){
  document.querySelectorAll('[data-es-placeholder]').forEach(el=>{el.placeholder=english?(el.dataset.enPlaceholder||el.dataset.esPlaceholder):el.dataset.esPlaceholder});
  document.title=english?'Cancun Tours & Private Transfers | IMX TOURS':'IMX TOURS | Descubre Cancún';
  document.getElementById('lang').textContent=english?'EN / ES':'ES / EN';
+ const waMsg=english?'Hello IMX TOURS, I want a quote for a tour. What do you have available this week and how much is it per person?':'Hola IMX TOURS, quiero cotizar un tour. ¿Qué tienes disponible esta semana y cuánto cuesta por persona?';
+ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{a.href='https://wa.me/529981794516?text='+encodeURIComponent(waMsg)});
  renderMinorFields();
 }
 document.getElementById('lang').addEventListener('click',()=>{english=!english;applyLanguage()});
