@@ -24,10 +24,10 @@ nav{height:76px;display:flex;align-items:center;justify-content:space-between;ga
 .brand-mark{width:42px;height:42px;border-radius:50% 50% 45% 45%;background:linear-gradient(145deg,var(--teal),#76e3e7);display:grid;place-items:center;color:white;font-size:24px}
 .links{display:flex;gap:25px;font-size:14px;font-weight:700}.links a:hover{color:#00a5b5}
 .lang{border:1px solid #d5e9ee;border-radius:30px;padding:9px 13px;background:white;font-weight:700;cursor:pointer;color:var(--navy)}
-.hero{background:linear-gradient(110deg,#052b5ddd,#073b64aa),url('assets/hero-caribe.jpg') center/cover;color:white}
-.hero-inner{min-height:520px;display:flex;align-items:center;padding-top:70px;padding-bottom:70px}
+.hero{background:linear-gradient(100deg,#052b5de6 0%,#073b64b3 55%,#073b6466 100%),url('assets/hero-caribe.jpg') center 35%/cover;color:white}
+.hero-inner{min-height:520px;display:flex;align-items:center;padding-top:56px;padding-bottom:56px}
 .hero-copy{max-width:620px}.eyebrow{color:#a8f5f1;text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:800}
-h1{font-size:clamp(42px,7vw,76px);line-height:.98;margin:18px 0 20px;letter-spacing:-2px}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.04;margin:16px 0 18px;letter-spacing:-1.5px}
 .hero p{font-size:19px;line-height:1.55;max-width:530px;color:#e5faff}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:40px;padding:16px 24px;font-weight:800;background:#13b96b;color:white;box-shadow:0 9px 22px #001c3d44;margin-top:14px}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.04)}.btn.secondary{background:var(--navy);box-shadow:none}
@@ -58,7 +58,7 @@ h2{font-size:clamp(30px,4vw,44px);margin:10px 0;color:var(--navy)}.section-head 
 .cta{background:linear-gradient(110deg,#00aab9,#0871a0);color:white;text-align:center}
 .cta h2{color:white}.cta p{color:#e4fcff;font-size:18px}
 footer{background:#061f43;color:white;padding:30px 0}.foot{display:flex;align-items:center;justify-content:space-between;gap:20px}.foot small{color:#b6d2e4}
-.float{position:fixed;right:20px;bottom:20px;z-index:8;background:#13b96b;color:white;border-radius:50px;padding:15px 20px;font-weight:800;box-shadow:0 7px 25px #00294c55}
+.float{position:fixed;right:20px;bottom:20px;z-index:8;background:#13b96b;color:white;border-radius:50px;padding:15px 20px;font-weight:800;box-shadow:0 7px 25px #00294c55;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .3s ease,transform .3s ease}.float.show{opacity:1;pointer-events:auto;transform:none}
 @media(max-width:760px){.links{display:none}.hero-inner{min-height:480px}.cards{grid-template-columns:1fr 1fr}.features{grid-template-columns:1fr 1fr}.transfer{grid-template-columns:1fr}.transfer-art{display:none}.foot{flex-direction:column;text-align:center}}
 @media(max-width:460px){
 .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -368,4 +368,5 @@ applyLanguage();
   }).render('#paypal-button-container');
 })();
 </script>
+<script>addEventListener('scroll',()=>{document.querySelector('.float').classList.toggle('show',scrollY>600)},{passive:true})</script>
 </body></html>
